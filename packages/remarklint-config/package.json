@@ -64,7 +64,7 @@
     "remark-sort-definitions": "^3.0.0",
     "remark-textr": "^6.1.0",
     "remark-toc": "^9.0.0",
-    "unist-util-visit": "^5.1.0"
+    "unist-util-visit": "^5.2.0"
   },
   "peerDependencies": {
     "remark": ">=15.0.0",

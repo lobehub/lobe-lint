@@ -81,8 +81,8 @@ export default {
 
 ## Requirements
 
-- Node.js >= 18
-- Stylelint >= 16.0.0
+- Node.js `^22.22.2 || ^24.15.0 || >=26.0.0` (required by Stylelint 18)
+- Stylelint >= 18.0.0
 
 ## License
 

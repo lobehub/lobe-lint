@@ -136,7 +136,7 @@ export default {
 ## Requirements
 
 - Node.js >= 20.19 (`oxlint.config.ts` needs Node.js >= 22.18)
-- Oxlint >= 1.90.0 < 2
+- Oxlint >= 1.95.0 < 2
 - `oxlint-tsgolint` when `typeChecked` is on
 
 ## License

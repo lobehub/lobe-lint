@@ -35,13 +35,13 @@
     "type-check": "tsrs --noEmit"
   },
   "dependencies": {
-    "@clack/prompts": "^1.4.0",
+    "@clack/prompts": "^1.9.0",
     "mri": "^1.2.0",
-    "package-manager-detector": "^1.6.0",
+    "package-manager-detector": "^1.10.0",
     "picocolors": "^1.1.1"
   },
   "devDependencies": {
-    "@types/node": "^25.9.0"
+    "@types/node": "^26.6.11"
   },
   "engines": {
     "node": ">=20"
