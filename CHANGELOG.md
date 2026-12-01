@@ -2,6 +2,46 @@
 
 # Changelog
 
+### [Version 4.0.0](https://github.com/lobehub/lobe-lint/compare/v3.0.1...v4.0.0)
+
+<sup>Released on **2026-12-01**</sup>
+
+#### 🔧 Chores
+
+- **deps**: Update all dependencies to their latest versions, including stylelint 18 and its configs (`stylelint-config-standard` 41, `stylelint-config-recommended` 19, `stylelint-config-clean-order` 10, `stylelint-order` 9, `stylelint-less` 5, `postcss-less` 8, `stylelint-use-logical-spec` 6), `eslint-plugin-unicorn` 80, `eslint-plugin-simple-import-sort` 14, `prettier-plugin-sh` 0.20, and the plugins bundled into `@lobehub/oxlint-config` (`@eslint-react/eslint-plugin` 5.30.7, `eslint-plugin-perfectionist` 5.14.0, `eslint-plugin-simple-import-sort` 14.0.0, `@stylexjs/eslint-plugin` 0.19.2, `eslint` 10.16.0 for the `eslint-core` rules). TypeScript stays on 6.x (typescript-eslint supports `<6.1.0`) and `zod-validation-error` stays on 4.x (`eslint-plugin-react-hooks` needs its `./v4` export).
+
+#### 🐛 Bug Fixes
+
+- **lint**: Require the Node.js versions stylelint 18 needs.
+
+#### ⚠️ Upgrade notes
+
+- **Breaking:** `@lobehub/stylelint-config` requires `stylelint` >= 18 and Node.js `^22.22.2 || ^24.15.0 || >=26.0.0` (also the `engines` of `@lobehub/lint`).
+- **Breaking:** `@lobehub/stylelint-config` rules change with the new upstream configs. Added as errors: `at-charset-rule-no-invalid`, `block-no-redundant-nested-style-rules`, `color-function-alias-notation`, `container-name-pattern`, `layer-name-pattern`, `media-type-no-deprecated`, `nesting-selector-no-missing-scoping-root`, `no-invalid-position-declaration`, `property-no-deprecated`, `selector-no-deprecated`, `selector-no-invalid`, `selector-no-unmatchable`, `syntax-string-no-invalid`, `value-no-invalid`. Removed: `declaration-block-single-line-max-declarations`, `function-linear-gradient-no-nonstandard-direction`, `unit-no-unknown`. `function-no-unknown` is off, and `string-no-newline` ignores at-rule preludes and declaration values.
+- **Breaking:** `@lobehub/oxlint-config` requires `oxlint` >= 1.95.0 and `oxlint-tsgolint` >= 7.0.2008; older Oxlint rejects the config. With `typeChecked`, `typescript/no-generated-empty-object-type`, `typescript/no-unsafe-class-instance-assignment` and `typescript/no-unsafe-enum-assignment` are errors. The React layers add `@eslint-react/web-api-no-leaked-intersection-observer` as a warning.
+- **Note:** `@lobehub/eslint-config` enables the same rules at the same levels; `eslint-plugin-unicorn` 80 can report more for rules that were already on (for example `unicorn/no-immediate-mutation` now checks collections).
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **lint**: Require the Node.js versions stylelint 18 needs ([60c49f2](https://github.com/lobehub/lobe-lint/commit/60c49f2))
+
+#### Chores
+
+- **deps**: Update all dependencies ([02643b9](https://github.com/lobehub/lobe-lint/commit/02643b9))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version 3.0.1](https://github.com/lobehub/lobe-lint/compare/v3.0.0...v3.0.1)
 
 <sup>Released on **2026-11-01**</sup>
