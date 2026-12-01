@@ -1,6 +1,6 @@
 {
   "name": "@lobehub/stylelint-config",
-  "version": "3.0.1",
+  "version": "4.0.0",
   "description": "Stylelint configuration for LobeHub projects",
   "homepage": "https://github.com/lobehub/lobe-lint/tree/master/packages/stylelint-config",
   "bugs": {
