@@ -25,7 +25,10 @@ const config: Config = {
   // `transition` / `will-change` values alone: rewriting them breaks animations.
   plugins: ['stylelint-order', useLogicalSpec],
   rules: {
-    'liberty/use-logical-spec': [true, { except: ['float', /^((min|max)-)?(height|width)$/i] }],
+    'liberty/use-logical-spec': [
+      true,
+      { except: ['float', 'resize', /^((min|max)-)?(height|width)$/i, /^overflow(-[xy])?$/i] },
+    ],
   },
 };
 

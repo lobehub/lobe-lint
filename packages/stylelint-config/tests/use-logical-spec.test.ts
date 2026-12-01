@@ -65,6 +65,18 @@ describe('liberty/use-logical-spec', () => {
     expect(warnings[0].line).toBe(2);
   });
 
+  it('keeps overflow and resize physical: their logical forms only work in Firefox', async () => {
+    const code =
+      '.a {\n  overflow: auto hidden;\n  resize: vertical;\n}\n.b {\n  overflow-y: auto;\n}\n';
+    const { code: output, results } = await lint(code, true);
+
+    expect(output).toContain('overflow: auto hidden;');
+    expect(output).toContain('resize: vertical;');
+    expect(output).toContain('overflow-y: auto;');
+    expect(output).not.toMatch(/overflow-(block|inline)|resize: (block|inline)/);
+    expect(results[0].warnings.map((w) => w.rule)).not.toContain('liberty/use-logical-spec');
+  });
+
   it('applies to Less files', async () => {
     const { code } = await lint('.a {\n  margin-left: @gap;\n}\n', true, 'styles.less');
 
