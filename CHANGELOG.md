@@ -2,6 +2,35 @@
 
 # Changelog
 
+### [Version 4.0.1](https://github.com/lobehub/lobe-lint/compare/v4.0.0...v4.0.1)
+
+<sup>Released on **2026-12-01**</sup>
+
+#### 🐛 Bug Fixes
+
+- **stylelint-config**: Keep `overflow`, `overflow-x`, `overflow-y` and `resize` physical. `stylelint-use-logical-spec` 6 reports them and its autofix rewrites them to `overflow-block` / `overflow-inline` and `resize: block` / `inline`, which only Firefox supports, so `stylelint --fix` broke scrolling and resizing in Chrome and Safari.
+
+#### ⚠️ Upgrade notes
+
+- **Note:** besides the properties above, `stylelint-use-logical-spec` 6 (in 4.0.0) also converts viewport and container units (`vw` / `vh` → `vi` / `vb`, `cqw` / `cqh` → `cqi` / `cqb`), the `x` / `y` axes in `scroll()`, `view()`, `scroll-snap-type` and the timeline properties, `anchor-size(width | height)`, `position-area` sides and `@container (width)` queries to their logical forms. These are supported in current browsers and stay enabled.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **stylelint-config**: Keep overflow and resize physical ([9cd3116](https://github.com/lobehub/lobe-lint/commit/9cd3116))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version 4.0.0](https://github.com/lobehub/lobe-lint/compare/v3.0.1...v4.0.0)
 
 <sup>Released on **2026-12-01**</sup>
