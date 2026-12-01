@@ -163,9 +163,9 @@ If you only need specific configurations, you can install them individually:
 
 ## Requirements
 
-- Node.js >= 20.18 (`@lobehub/remarklint-config` requires `>=20.18`; the other packages require `>=18`)
+- Node.js `^22.22.2 || ^24.15.0 || >=26.0.0` (required by Stylelint 18 through `@lobehub/stylelint-config`; most other packages require `>=18`)
 - ESLint 10 needs Node.js `^20.19.0 || ^22.13.0 || >=24`
-- `@lobehub/lint/oxlint` needs Oxlint 1.90+; `oxlint.config.ts` needs Node.js >= 22.18
+- `@lobehub/lint/oxlint` needs Oxlint 1.95+; `oxlint.config.ts` needs Node.js >= 22.18
 
 ## License
 
