@@ -5,6 +5,10 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  id-token: write # Required for npm Trusted Publishing (OIDC)
+  contents: read
+
 jobs:
   release:
     name: release
@@ -18,7 +22,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: 24
+
+      - name: Ensure npm supports Trusted Publishing
+        run: npm i -g npm@^11
 
       - name: Install deps
         run: pnpm install
@@ -26,15 +33,16 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Setup npm auth
-        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" >> ~/.npmrc
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-
       - name: Publish to npm
         run: |
-          if [[ "${{ github.ref_name }}" == *"-"* ]]; then
-            pnpm -r publish --no-git-checks --tag beta
-          else
-            pnpm -r publish --no-git-checks
-          fi
+          TAG=latest
+          if [[ "${{ github.ref_name }}" == *"-"* ]]; then TAG=beta; fi
+          for dir in packages/*/; do
+            [ -f "${dir}package.json" ] || continue
+            if [ "$(node -p "require('./${dir}package.json').private || false")" = "true" ]; then
+              echo "skip ${dir} (private)"
+              continue
+            fi
+            echo "publishing ${dir}"
+            ( cd "$dir" && npm publish --access public --provenance --tag "$TAG" )
+          done
