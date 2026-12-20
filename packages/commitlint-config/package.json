@@ -30,7 +30,7 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
-    "type-check": "tsrs --noEmit"
+    "type-check": "tsrs --fast --noEmit"
   },
   "dependencies": {
     "commitlint-config-gitmoji": "^2.3.1"

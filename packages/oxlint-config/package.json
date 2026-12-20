@@ -33,7 +33,7 @@
     "generate": "tsx ./scripts/generate-layers.ts",
     "pretest": "pnpm run build",
     "test": "vitest run",
-    "type-check": "tsrs --noEmit"
+    "type-check": "tsrs --fast --noEmit"
   },
   "devDependencies": {
     "@eslint-react/eslint-plugin": "5.30.7",
