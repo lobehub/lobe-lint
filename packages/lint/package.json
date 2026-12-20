@@ -49,7 +49,7 @@
   "scripts": {
     "build": "tsdown src/index.ts src/changelog.ts src/oxlint.ts src/release.ts src/release-monorepo.ts",
     "dev": "tsdown src/index.ts src/changelog.ts src/oxlint.ts src/release.ts src/release-monorepo.ts --watch",
-    "type-check": "tsrs --noEmit"
+    "type-check": "tsrs --fast --noEmit"
   },
   "dependencies": {
     "@lobehub/commitlint-config": "workspace:*",

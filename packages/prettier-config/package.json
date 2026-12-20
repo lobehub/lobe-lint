@@ -30,7 +30,7 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
-    "type-check": "tsrs --noEmit"
+    "type-check": "tsrs --fast --noEmit"
   },
   "dependencies": {
     "prettier-plugin-packagejson": "^3.1.0",
