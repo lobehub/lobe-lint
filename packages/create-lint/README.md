@@ -122,5 +122,5 @@ Depending on your choices, it also writes ignore files (`.prettierignore`, `.sty
 
 #### 📝 License
 
-Copyright © 2026 [LobeHub](https://github.com/lobehub). <br />
+Copyright © 2027 [LobeHub](https://github.com/lobehub). <br />
 This project is MIT licensed.
